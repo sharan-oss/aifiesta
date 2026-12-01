@@ -2,12 +2,12 @@
 // Black Friday top bar (Home + GA). Black with the Black Friday neon yellow: a pinned
 // "BLACK FRIDAY" label and a slow ticker of the deal. The whole bar is the page's checkout link
 // (behaves like the main button; opens the lead popup on Home B). Scrolls away; not sticky.
-// Optional live countdown via SALE.ends (off while it's '').
+// Optional live countdown via SALE.ends (off while it's ''). Hidden from SALE_OFF_AT (Layout).
 import { checkoutHrefFor, plan, offer, SALE } from '../data/content';
 const checkout = checkoutHrefFor(Astro.url.pathname);
 const items = ['Sale is live', `${plan.price}/year`, 'Save 33%', `${offer.multiple} usage in month 1`, 'Free custom domain worth ₹1,500'];
 ---
-<a class="sb" href={checkout} data-cta="sale-bar" aria-label={`${SALE.name}: ${plan.price} per year, save 33%, ${offer.multiple} usage in month 1 and a free custom domain worth ₹1,500.`}>
+<a class="sb" href={checkout} data-cta="sale-bar" data-sale-bar aria-label={`${SALE.name}: ${plan.price} per year, save 33%, ${offer.multiple} usage in month 1 and a free custom domain worth ₹1,500.`}>
   <span class="sb__tag" aria-hidden="true"><b>Black Friday</b></span>
   <span class="sb__track" aria-hidden="true">
     <span class="sb__run">

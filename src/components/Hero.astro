@@ -3,7 +3,7 @@
 // cut-out from his official photos) standing in a tall gradient arch, head breaking out of the
 // top, with the models you get floating around him and one AI Fiesta badge at the base.
 // vsl (Home B test): a Wistia media id. The sales video takes the arch's place.
-import { CTA, checkoutHrefFor, offer, plan, SALE } from '../data/content';
+import { CTA, checkoutHrefFor, offer, plan, SALE, SALE_AFTER } from '../data/content';
 import HeroProof from './HeroProof.astro';
 interface Props { vsl?: string }
 const { vsl } = Astro.props;
@@ -55,7 +55,7 @@ const chips = [
         <i class="cta__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></i>
       </a>
       <div class="offer">
-        <p class="offer__tag"><i class="dot" aria-hidden="true"></i>{SALE.name}</p>
+        <p class="offer__tag"><i class="dot" aria-hidden="true"></i><span class="sale-now">{SALE.name}</span><span class="sale-after">{SALE_AFTER}</span></p>
         <p class="offer__price"><b>{plan.price}</b><span>/year</span> <s>{plan.was}</s> <em>Save 33%</em></p>
         <ul class="offer__list">
           <li class="x4">
