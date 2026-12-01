@@ -1,5 +1,4 @@
 ---
-import { SALE_OFF_AT } from '../data/content';
 import '../styles/global.css';
 import GoogleTag from '../components/GoogleTag.astro';
 import MetaPixel from '../components/MetaPixel.astro';
@@ -15,18 +14,6 @@ const { title, noindex = false, metaPixel = true, lp, canonical, description = '
 <html lang="en" data-lp={lp}>
   <head>
     <meta charset="utf-8" />
-    <!-- Black Friday off at SALE_OFF_AT: html.sale-over hides the sale bar and swaps the tags. -->
-    <script is:inline define:vars={{ off: SALE_OFF_AT }}>
-      (function (h, t) {
-        var end = Date.parse(t), set = function () { h.classList.add('sale-over'); }, left = end - Date.now();
-        if (left <= 0) set(); else if (left < 864e5) setTimeout(set, left);
-      })(document.documentElement, off);
-    </script>
-    <style is:global>
-      .sale-after { display: none; }
-      .sale-over .sale-now, .sale-over [data-sale-bar] { display: none !important; }
-      .sale-over .sale-after { display: inline; }
-    </style>
     <GoogleTag />
     <!-- interactive-widget: Chrome Android resizes the page for the keyboard, so sheets stay above it. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />

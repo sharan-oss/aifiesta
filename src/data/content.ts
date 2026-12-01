@@ -7,13 +7,8 @@ export const CTA_HREF_GA = 'https://payments.cashfree.com/forms/am-yearly-basic-
 export const CTA_HREF = CTA_HREF_META;
 // Home B test: the sales video (Wistia media id) shown in the hero.
 export const VSL_MEDIA_ID = 'ivkaw954dt';
-// Black Friday sale (Home + GA): top bar, hero offer tag, sticky-bar badge. ends: ISO date-time
-// (e.g. '2026-11-30T23:59:59+05:30') turns on the bar's countdown; '' = no countdown.
-export const SALE = { name: 'Black Friday Sale', ends: '' };
-// Black Friday look switches off by itself at this moment (visitor's clock, checked before the page
-// paints and again live): the top bar goes and the tags read SALE_AFTER. The offer stays the same.
-export const SALE_OFF_AT = '2026-12-01T23:59:00+05:30';
-export const SALE_AFTER = 'Limited-time offer';
+// Offer label on the hero offer card and the sticky bar (the Black Friday look ended 1 Dec 2026).
+export const OFFER_TAG = 'Limited-time offer';
 // Any Cashfree form link counts as checkout (AddToCart, ad params passed through).
 export const CHECKOUT_PREFIX = 'https://payments.cashfree.com/forms/';
 // Every CTA goes straight to the page's Cashfree checkout (one less step than scrolling to pricing).
