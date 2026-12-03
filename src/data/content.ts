@@ -1,4 +1,16 @@
 export const CTA = 'Get AI Fiesta for ₹7,999/year';
+// GA keyword heroes: the GA page swaps its hero copy when the Google search keyword (utm_term, from
+// the URL or the visitor's saved landing) matches. The page is then tagged lp = 'ga-video'.
+export const KW_HEROES = [
+  { id: 'video', lp: 'ga-video', match: 'video' }, // ai video generator/editor/maker, text to video ai...
+];
+export const VIDEO_HERO = {
+  h1: 'Turn Any Idea Into a Video with AI',
+  lead: 'Type what you want to see and get a video ready in minutes, powered by top models like Kling and Seedance.',
+  pill: 'Plus 100+ AI models for images, slides and websites, in one app.',
+  cta: 'Start Creating Videos',
+  price: '₹667/month · ₹7,999 billed annually',
+};
 // Two Cashfree forms: one for Meta traffic (Home, v2, v3), one for Google (/basic-plan-ga).
 // Which Meta page sold is still recorded per order (landing_lp in the Sheet).
 export const CTA_HREF_META = 'https://payments.cashfree.com/forms/am-yearly-basic-plan-meta-addon';

@@ -18,9 +18,9 @@ import StickyCta from '../components/StickyCta.astro';
 import LeadPopup from '../components/LeadPopup.astro';
 import { CTA_HREF_GA, VSL_MEDIA_ID } from '../data/content';
 ---
-<Layout title="AI Fiesta - One subscription for 100+ AI models" noindex metaPixel={false} lp="ga-vsl">
+<Layout title="AI Fiesta - One subscription for 100+ AI models" noindex metaPixel={false} lp="ga-vsl" kwHeroes>
   <main>
-    <Hero vsl={VSL_MEDIA_ID} />
+    <Hero vsl={VSL_MEDIA_ID} kw />
     <ModelStrip />
     <Pricing checkoutHref={CTA_HREF_GA} />
     <Benefits />

@@ -3,10 +3,11 @@
 // cut-out from his official photos) standing in a tall gradient arch, head breaking out of the
 // top, with the models you get floating around him and one AI Fiesta badge at the base.
 // vsl (Home B test): a Wistia media id. The sales video takes the arch's place.
-import { CTA, checkoutHrefFor, offer, plan, OFFER_TAG } from '../data/content';
+import { CTA, checkoutHrefFor, offer, plan, OFFER_TAG, VIDEO_HERO } from '../data/content';
 import HeroProof from './HeroProof.astro';
-interface Props { vsl?: string }
-const { vsl } = Astro.props;
+// kw: also render the keyword-hero copy (GA page); Layout's kwHeroes script picks which shows.
+interface Props { vsl?: string; kw?: boolean }
+const { vsl, kw = false } = Astro.props;
 const checkout = checkoutHrefFor(Astro.url.pathname);
 // Logo stack next to "100+ AI models" (video version).
 const stack = ['openai', 'claude', 'gemini', 'perplexity', 'grok', 'deepseek'];
@@ -21,15 +22,18 @@ const chips = [
 <section class:list={['hero', { 'hero--vsl': vsl }]} data-sticky-hide>
   <div class="hero__in">
     <div class="copy">
-      <h1>Get <span>100+ premium AI&nbsp;models</span> like ChatGPT, Claude and Gemini in&nbsp;one&nbsp;subscription</h1>
-      <p class="lead">Chat, create images, videos, websites and PPTs. {plan.price}/year, less than 4&nbsp;months of ChatGPT.</p>
+      <h1 class="kw-d">Get <span>100+ premium AI&nbsp;models</span> like ChatGPT, Claude and Gemini in&nbsp;one&nbsp;subscription</h1>
+      <p class="lead kw-d">Chat, create images, videos, websites and PPTs. {plan.price}/year, less than 4&nbsp;months of ChatGPT.</p>
+      {kw && <h1 class="kw-v">Turn Any Idea Into a <span>Video with AI</span></h1>}
+      {kw && <p class="lead kw-v">{VIDEO_HERO.lead}</p>}
     </div>
 
     {vsl ? (
       <div class="visual">
         <p class="vsl-models">
           <span class="vsl-models__stack" aria-hidden="true">{stack.map((l) => <img src={`/logos/calc-${l}.svg`} alt="" width="22" height="22" />)}</span>
-          <span><b>100+ AI models</b> in one app</span>
+          <span class="kw-d"><b>100+ AI models</b> in one app</span>
+          {kw && <span class="kw-v">Plus <b>100+ AI models</b> for images, slides and websites, in one app.</span>}
         </p>
         <div class="vsl" style={`--swatch:url('https://fast.wistia.com/embed/medias/${vsl}/swatch')`}>
           <script is:inline src="https://fast.wistia.com/player.js" async></script>
@@ -51,9 +55,11 @@ const chips = [
 
     <div class="act">
       <a class="cta" href={checkout} data-cta="hero" data-sticky-after>
-        <span>{CTA}</span>
+        <span class="kw-d">{CTA}</span>
+        {kw && <span class="kw-v">{VIDEO_HERO.cta}</span>}
         <i class="cta__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></i>
       </a>
+      {kw && <p class="cta-sub kw-v">{VIDEO_HERO.price}</p>}
       <div class="offer">
         <p class="offer__tag"><i class="dot" aria-hidden="true"></i>{OFFER_TAG}</p>
         <p class="offer__price"><b>{plan.price}</b><span>/year</span> <s>{plan.was}</s> <em>Save 33%</em></p>
@@ -74,6 +80,15 @@ const chips = [
   </div>
 </section>
 <style>
+  /* Keyword heroes: the default copy shows unless Layout's script set html.kw-video (GA page). */
+  .kw-v { display: none; }
+  :global(html.kw-video) .kw-d { display: none; }
+  :global(html.kw-video) h1.kw-v, :global(html.kw-video) p.kw-v { display: block; }
+  :global(html.kw-video) span.kw-v { display: inline; }
+  /* The video version's longer supporting line wraps inside the pill instead of widening the page. */
+  :global(html.kw-video) .vsl-models { white-space: normal; max-width: 100%; border-radius: 18px; line-height: 1.3; }
+  .cta-sub { margin: 10px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--ink-hi); opacity: .8; }
+
   .hero {
     --v1: #7c4dff; --v2: #3d6bff; --v3: #22b8ff; --warm: #ff9a62;
     --grad: linear-gradient(100deg, var(--v1), var(--v2) 60%, var(--v3));
@@ -272,7 +287,7 @@ const chips = [
     font-family: var(--head); font-size: 13.5px; font-weight: 700; color: var(--ink-hi); white-space: nowrap;
   }
   .vsl-models b { font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .vsl-models__stack { display: flex; }
+  .vsl-models__stack { display: flex; flex: none; }
   .vsl-models__stack img { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(16, 14, 36, .08); }
   .vsl-models__stack img + img { margin-left: -7px; }
   .hero--vsl .act { margin-top: 24px; }
