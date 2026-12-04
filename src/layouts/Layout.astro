@@ -1,4 +1,5 @@
 ---
+import { KW_HEROES } from '../data/content';
 import '../styles/global.css';
 import GoogleTag from '../components/GoogleTag.astro';
 import MetaPixel from '../components/MetaPixel.astro';
@@ -7,13 +8,27 @@ import CtaEvents from '../components/CtaEvents.astro';
 import CheckoutParams from '../components/CheckoutParams.astro';
 import Attribution from '../components/Attribution.astro';
 // lp: landing-page name stored with each order (A/B variants of one URL need it: the path is the same).
-interface Props { title: string; description?: string; noindex?: boolean; metaPixel?: boolean; lp?: string; canonical?: string }
-const { title, noindex = false, metaPixel = true, lp, canonical, description = 'One subscription for 100+ AI models. ChatGPT, Claude, Gemini and more, priced for India.' } = Astro.props;
+interface Props { title: string; description?: string; noindex?: boolean; metaPixel?: boolean; lp?: string; canonical?: string; kwHeroes?: boolean }
+const { title, noindex = false, metaPixel = true, lp, canonical, kwHeroes = false, description = 'One subscription for 100+ AI models. ChatGPT, Claude, Gemini and more, priced for India.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-lp={lp}>
   <head>
     <meta charset="utf-8" />
+    <!-- Keyword heroes (kwHeroes): before anything paints, match the Google keyword (URL, else the
+         saved landing) and switch the hero copy (html.kw-<id>) and the landing-page tag (data-lp). -->
+    {kwHeroes && (
+      <script is:inline define:vars={{ rules: KW_HEROES }}>
+        (function (h) {
+          var t = new URLSearchParams(location.search).get('utm_term');
+          if (!t) { try { t = ((JSON.parse(localStorage.getItem('af_attr')) || {}).params || {}).utm_term; } catch (e) {} }
+          t = String(t || '').toLowerCase();
+          for (var i = 0; i < rules.length; i++) {
+            if (t.indexOf(rules[i].match) > -1) { h.classList.add('kw-' + rules[i].id); h.setAttribute('data-lp', rules[i].lp); break; }
+          }
+        })(document.documentElement);
+      </script>
+    )}
     <GoogleTag />
     <!-- interactive-widget: Chrome Android resizes the page for the keyboard, so sheets stay above it. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -30,7 +45,7 @@ const { title, noindex = false, metaPixel = true, lp, canonical, description = '
     <title>{title}</title>
     {metaPixel && <MetaPixel />}
     <Clarity />
-    {lp && <script is:inline define:vars={{ lp }}>if (window.clarity) clarity('set', 'lp', lp);</script>}
+    {lp && <script is:inline>if (window.clarity) clarity('set', 'lp', document.documentElement.getAttribute('data-lp'));</script>}
     <CtaEvents />
     <CheckoutParams />
     <Attribution />

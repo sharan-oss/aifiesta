@@ -19,10 +19,10 @@ import LeadPopup from '../components/LeadPopup.astro';
 import SaleBar from '../components/SaleBar.astro';
 import { CTA_HREF_GA, VSL_MEDIA_ID } from '../data/content';
 ---
-<Layout title="AI Fiesta - One subscription for 100+ AI models" noindex metaPixel={false} lp="ga-vsl">
+<Layout title="AI Fiesta - One subscription for 100+ AI models" noindex metaPixel={false} lp="ga-vsl" kwHeroes>
   <SaleBar />
   <main>
-    <Hero vsl={VSL_MEDIA_ID} />
+    <Hero vsl={VSL_MEDIA_ID} kw />
     <ModelStrip />
     <Pricing checkoutHref={CTA_HREF_GA} />
     <Benefits />
