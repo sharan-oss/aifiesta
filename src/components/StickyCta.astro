@@ -31,11 +31,11 @@ const checkout = checkoutHrefFor(Astro.url.pathname);
   /* Offer strip across the top of the bar. */
   .strip {
     position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; height: 26px;
-    background: #0a0a0a; color: #fff; font: 800 11px/1 'Manrope', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+    background: linear-gradient(90deg, #7f1028, #b4142f 55%, #8c1230); color: #fff; font: 800 11px/1 'Manrope', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
   }
-  .strip b { color: #ffe234; font-weight: 800; }
+  .strip b { color: #ffd166; font-weight: 800; }
   .strip span { color: rgba(255,255,255,.85); }
-  .dot { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #ffe234; }
+  .dot { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #ffd166; }
   .dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
   @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 
